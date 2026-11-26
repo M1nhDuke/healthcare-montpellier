@@ -1,0 +1,10 @@
+report:
+  indication: Non renseignée.
+  # Top-class probability below this makes the conclusion hedge and ask for review.
+  confidence_threshold: 0.7
+  # Segmentation uncertainty above this asks for review; null until calibrated in M3.
+  uncertainty_threshold: null
+
+# M3: LLM rephrasing (docs/adr/0004), local open-weight model by default.
+llm:
+  enabled: false

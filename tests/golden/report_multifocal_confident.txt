@@ -1,0 +1,17 @@
+INDICATION
+Non renseignée.
+
+TECHNIQUE
+IRM cérébrale. Séquences analysées : T1, T1 après injection de gadolinium, T2, T2 FLAIR. Segmentation automatisée : nnunetv2-3d_fullres.
+
+RÉSULTATS
+Lésions multiples : 2 lésions distinctes.
+Lésion 1 : volume total 28,8 mL, dont composante prenant le contraste 5,5 mL, composante nécrotique ou non rehaussée 3,3 mL, hypersignal FLAIR péri-lésionnel (œdème ou infiltration) 20,0 mL. Plus grand diamètre : 38 mm. Localisation : hémisphère gauche ; lobe frontal (62 %), lobe pariétal (30 %). Franchissement de la ligne médiane : non. Contact ventriculaire : oui.
+Lésion 2 : volume total 1,5 mL, dont composante prenant le contraste 0,5 mL, composante nécrotique ou non rehaussée 0,0 mL, hypersignal FLAIR péri-lésionnel (œdème ou infiltration) 1,0 mL. Plus grand diamètre : 12 mm. Localisation : non déterminée.
+Volume tumoral total : 30,3 mL.
+
+CONCLUSION
+Lésions tumorales intracrâniennes multiples (2), volume total 30,3 mL.
+Aspect le plus compatible avec : métastase (probabilité estimée 85 %).
+
+Compte rendu généré automatiquement par un outil d'aide à la décision à visée de recherche, non validé cliniquement. Il ne se substitue pas à l'interprétation d'un radiologue.

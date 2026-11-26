@@ -216,3 +216,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project data and artefacts (BraTS data must never be committed)
+data/*
+!data/.gitkeep
+outputs/*
+!outputs/.gitkeep

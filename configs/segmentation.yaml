@@ -1,0 +1,14 @@
+# Which segmenter the pipeline and demo use: nnunet (production) or segresnet (comparison).
+production: nnunet
+
+nnunet:
+  dataset_id: 501
+  name: BraTS2023Minerva
+  configuration: 3d_fullres
+  # Trainer and folds come from the hardware profile (configs/laptop.yaml, configs/hpc.yaml).
+
+segresnet:
+  checkpoint: outputs/models/segresnet/best.pt
+
+# Connected components smaller than this are treated as noise (docs/adr/0002).
+min_lesion_ml: 0.1

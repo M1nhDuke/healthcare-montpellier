@@ -1,0 +1,31 @@
+# Hardware profile: HPC GPU node (>= 24 GB VRAM). Same keys as laptop.yaml.
+device: cuda
+amp: true
+num_workers: 12
+max_train_cases: null
+cache_dir: data/cache
+
+nnunet:
+  trainer: nnUNetTrainer
+  folds: [0, 1, 2, 3, 4]
+
+segresnet:
+  patch_size: [128, 128, 128]
+  batch_size: 2
+  init_filters: 32
+  epochs: 300
+  iterations_per_epoch: 250
+  lr: 0.0001
+  val_every: 10
+  val_cases: 50
+  sw_batch_size: 4
+
+cnn:
+  crop_size: [128, 128, 128]
+  batch_size: 8
+  epochs: 60
+  lr: 0.0001
+
+tracking:
+  enabled: true
+  project: minerva

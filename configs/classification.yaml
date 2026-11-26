@@ -1,0 +1,8 @@
+# Which classifier the pipeline and demo use: cnn (main), radiomics (baseline) or none.
+production: cnn
+
+cnn:
+  checkpoint: outputs/models/cnn/best.pt
+
+radiomics:
+  run_dir: outputs/models/radiomics

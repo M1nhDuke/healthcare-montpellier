@@ -1,0 +1,11 @@
+# HPC wrapper only: dependencies live in pyproject.toml (see docs/adr/0006).
+# Usage: conda env create -f environments.yml && conda activate minerva
+name: minerva
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - -e .[seg,cls,tracking,dev]

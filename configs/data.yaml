@@ -1,0 +1,25 @@
+# BraTS 2023 layout (docs/adr/0001). Download each subset manually from Synapse with
+# your own account and extract it anywhere under raw_root; case folders are found recursively.
+raw_root: data/raw
+index_path: data/index.json
+split_path: configs/split_brats2023.json
+
+# Case folder prefix -> tumour type label.
+subsets:
+  BraTS-GLI: glioma
+  BraTS-MEN: meningioma
+  BraTS-MET: metastasis
+
+# File suffixes inside each case folder: <case_id>-<suffix>.nii.gz
+sequences: [t1n, t1c, t2w, t2f]
+seg_suffix: seg
+
+# Segmentation label values.
+labels:
+  necrosis: 1   # NETC
+  oedema: 2     # SNFH
+  enhancing: 3  # ET
+
+split:
+  seed: 2026
+  fractions: {train: 0.70, val: 0.15, test: 0.15}
