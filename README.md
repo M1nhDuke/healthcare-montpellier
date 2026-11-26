@@ -22,9 +22,7 @@ Deliverables: a live demo (Gradio), per-stage benchmarks, and a write-up.
 
 - **BraTS 2023**: the adult glioma, meningioma and metastasis subsets. They provide segmentation labels, and the subset a case comes from gives its tumour-type label.
 - Patient-level train/val/test split, **frozen at project start**. The demo only shows test-split cases.
-- Data is **never committed**. Each team member downloads it by hand with their own Synapse account (see [docs/m2-laptop.md](docs/m2-laptop.md), step 1). Check the BraTS data-use terms before publishing any trained weights or outputs.
-
-See [ADR 0001](docs/adr/0001-dataset-brats-2023.md).
+- Data is **never committed**. Each team member downloads it by hand with their own Synapse account. Check the BraTS data-use terms before publishing any trained weights or outputs.
 
 ## 3. Models
 
@@ -35,7 +33,6 @@ See [ADR 0001](docs/adr/0001-dataset-brats-2023.md).
 | Report rephrasing | Local open-weight French-capable LLM (pluggable interface) | Deterministic template only |
 | Report evaluation | Automatic validator checks + LLM-as-judge (different model family) | — |
 
-See [ADR 0002](docs/adr/0002-segmentation-centric-stages.md), [ADR 0003](docs/adr/0003-hybrid-report-generation.md), [ADR 0004](docs/adr/0004-local-first-llm.md), [ADR 0005](docs/adr/0005-evaluation-without-clinician.md).
 
 ## 4. File structure
 
@@ -72,7 +69,7 @@ uv run --no-sync python -m minerva.data.index --check-headers   # writes data/in
 uv run --no-sync python -m minerva.data.split                   # writes configs/split_brats2023.json (frozen)
 ```
 
-On HPC: `conda env create -f environments.yml`. On Windows with Smart App Control on, PyTorch can't load natively; use WSL2 (see [docs/m2-laptop.md](docs/m2-laptop.md)).
+On HPC: `conda env create -f environments.yml`. On Windows with Smart App Control on, PyTorch can't load natively; use WSL2 
 
 Training every model and producing the benchmark tables (M2): see [docs/m2-laptop.md](docs/m2-laptop.md). Every training and prediction command takes `--profile laptop` (the default) or `--profile hpc`. The profile sets the nnU-Net trainer and folds, and the laptop profile trains on a 300-case subset, so use the same profile for training and prediction.
 
@@ -85,14 +82,11 @@ python -m minerva.demo.app                                          # Gradio dem
 
 ## 5. Tech stack
 
-<<<<<<< Updated upstream
 =======
 - Python, PyTorch, nnU-Net v2, MONAI, XGBoost, scikit-learn (SHAP planned for M3)
 - Pydantic for the case-findings schema
 - OmegaConf configs, Weights & Biases tracking (optional, offline mode on HPC if needed), Slurm
 - Gradio demo
 - pytest, ruff, GitHub Actions
-- Environment: `pyproject.toml` holds the dependencies. `environments.yml` is a thin conda wrapper for HPC that installs Python, then the package with the CUDA 12.8 PyTorch wheels. See [ADR 0006](docs/adr/0006-single-source-environment.md).
-
->>>>>>> Stashed changes
+- Environment: `pyproject.toml` holds the dependencies. `environments.yml` is a thin conda wrapper for HPC that installs Python, then the package with the CUDA 12.8 PyTorch wheels.
 ## 6. Credits
